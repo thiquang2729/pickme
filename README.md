@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📸 PickMe - Photo Selection App
 
-## Getting Started
+Ứng dụng chọn ảnh dành cho nhiếp ảnh gia và khách hàng, được xây dựng bằng Next.js 15 với App Router và Firebase.
 
-First, run the development server:
+## 🏗️ Cấu Trúc Thư Mục
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+root/
+├── public/                 # Assets tĩnh (images, fonts, favicon)
+├── src/
+│   ├── app/                # App Router (Pages & Layouts)
+│   │   ├── (auth)/         # Route Group: Các trang xác thực (Login)
+│   │   ├── (admin)/        # Route Group: Giao diện Nhiếp ảnh gia
+│   │   ├── (client)/       # Route Group: Giao diện Khách chọn ảnh
+│   │   ├── api/            # Route Handlers (Backend API)
+│   │   ├── layout.tsx      # Root Layout
+│   │   └── page.tsx        # Landing page
+│   │
+│   ├── components/         # React Components
+│   │   ├── ui/             # Reusable UI (Button, Input, Modal)
+│   │   ├── layout/         # Header, Sidebar, Footer
+│   │   └── features/       # Components theo chức năng
+│   │       ├── album/      # Album components
+│   │       ├── gallery/    # Gallery components
+│   │       ├── upload/     # Upload components
+│   │       └── selection/  # Selection components
+│   │
+│   ├── lib/                # Cấu hình và tiện ích cốt lõi
+│   │   ├── firebase/       # Config Firebase
+│   │   │   └── config.ts   # Firebase client config
+│   │   ├── utils.ts        # Hàm tiện ích
+│   │   └── constants.ts    # Hằng số
+│   │
+│   ├── services/           # Logic gọi API / Firestore
+│   │   ├── auth-service.ts
+│   │   ├── album-service.ts
+│   │   └── photo-service.ts
+│   │
+│   ├── hooks/              # Custom Hooks
+│   │   ├── useAuth.ts
+│   │   ├── useAlbum.ts
+│   │   └── useSelection.ts
+│   │
+│   ├── types/              # TypeScript Definitions
+│   │   └── index.ts
+│   │
+│   └── styles/             # Global CSS
+│       └── globals.css
+│
+├── .env.example            # Template biến môi trường
+├── next.config.ts
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Bắt Đầu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Cài đặt dependencies
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Trước tiên, cài đặt các package cần thiết:
 
-## Learn More
+\`\`\`bash
+npm install firebase clsx tailwind-merge
+npm install -D @types/node
+\`\`\`
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Cấu hình Firebase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tạo file `.env.local` và thêm Firebase credentials:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+\`\`\`bash
+cp .env.example .env.local
+\`\`\`
 
-## Deploy on Vercel
+Sau đó điền thông tin Firebase của bạn vào file `.env.local`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Chạy development server
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+\`\`\`bash
+npm run dev
+\`\`\`
+
+Mở trình duyệt và truy cập [http://localhost:3000](http://localhost:3000)
+
+## 📦 Packages Đã Cài Đặt
+
+- **firebase**: SDK Firebase cho authentication, firestore, storage
+- **clsx**: Tiện ích kết hợp class names
+- **tailwind-merge**: Merge Tailwind CSS classes
+
+## 🎯 Các Tính Năng Chính
+
+### Core Services
+
+- **auth-service.ts**: Xử lý đăng nhập, đăng ký, đăng xuất
+- **album-service.ts**: CRUD operations cho albums
+- **photo-service.ts**: Upload, delete, update ảnh
+
+### Custom Hooks
+
+- **useAuth**: Quản lý authentication state
+- **useAlbum**: Quản lý albums (CRUD)
+- **useSelection**: Logic chọn ảnh
+
+### TypeScript Types
+
+Tất cả các interfaces đã được định nghĩa trong `src/types/index.ts`:
+- User
+- Album
+- Photo
+- Selection
+
+## 📝 Next Steps
+
+1. **Tạo UI Components** trong `src/components/ui/`
+2. **Tạo Layout Components** (Header, Sidebar) trong `src/components/layout/`
+3. **Tạo các trang**:
+   - Login: `src/app/(auth)/login/page.tsx`
+   - Dashboard Nhiếp ảnh gia: `src/app/(admin)/dashboard/page.tsx`
+   - Giao diện chọn ảnh: `src/app/(client)/select/page.tsx`
+4. **Cấu hình Firebase** và test authentication
+5. **Implement upload functionality**
+
+## 🔒 Bảo Mật
+
+- File `.env.local` đã được gitignore
+- Không commit Firebase credentials vào repository
+- Sử dụng Firebase Security Rules để bảo vệ dữ liệu
+
+## 📚 Tài Liệu Tham Khảo
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
